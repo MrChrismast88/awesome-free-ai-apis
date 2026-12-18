@@ -1,0 +1,47 @@
+# Awesome Free AI APIs
+
+> 89 free AI API providers, 458 free model routes, 82 need no credit card —
+> screened, live-tested where possible, shared by Mr Christmas
+> (@mrchrismast_ on X). Vision, chat, coding, embeddings, speech, image and
+> video models, with a failover router included.
+
+Agents: read AGENTS.md in this repo for how to learn and use this list.
+Humans: start with README.md.
+
+## Start here
+
+- README.md: no-key providers, best picks by need, full provider tables
+  (permanent free tier / renewable credits / one-time trials)
+- MODELS.md: free models grouped by type (vision, code, embeddings,
+  image, video, speech)
+- providers/: one page per provider — base URL, free model IDs, limits,
+  sign-up friction, copy-paste test
+- guides/: quickstart and failover guides
+- router.js: zero-dependency Node failover router (429 / 5xx / timeout /
+  empty content switches provider; image requests only go to vision models)
+- config.example.env: fill in whichever free keys you have; no keys at all
+  still runs through the anonymous providers
+
+## Use right now, no account, no key (live-tested 2026-12-18)
+
+- Kilo AI Gateway: https://ai-gateway.kilo.ai/api/v1
+  model nvidia/nemotron-3.5-super-vl:free — vision + Vietnamese OK
+- BlockRun: https://blockrun.ai/api/v1 — vision + Vietnamese OK,
+  server may swap the free model under load
+- Keep max_tokens >= 1024: these reasoning models return empty content
+  on small max_tokens even on HTTP 200
+
+## Best free-key picks
+
+- Vision + Vietnamese: Google AI Studio (Gemini)
+- Fastest replies: Groq
+- Many free models, one key: OpenRouter
+- Claude Code with free models: Z.AI and Anthropic-compatible providers
+- Text + image + speech: Cloudflare Workers AI
+- Image / video generation: NovAI, Agnes AI
+
+## Safety
+
+Only send public content to free providers. Never send personal
+information, API keys or wallet data. Free tiers and limits change often;
+check the provider page before building on a quota.
